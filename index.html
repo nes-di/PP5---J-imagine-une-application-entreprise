@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techno Boost | Pro Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/mathjs@11.8.0/lib/browser/math.js"></script>
+    <script src="https://unpkg.com/d3@7"></script>
+    <script src="https://unpkg.com/function-plot@1.24.0/dist/function-plot.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    <div class="dashboard">
+        <nav class="side-nav">
+            <div class="logo">TECH<span>BOOST</span></div>
+            <div class="nav-links">
+                <button class="nav-btn active" id="btn-classic" onclick="showMode('classic')">🔢 <span>Standard</span></button>
+                <button class="nav-btn" id="btn-scientific" onclick="showMode('scientific')">🧪 <span>Expert</span></button>
+                <button class="nav-btn" id="btn-physics" onclick="showMode('physics')">⚛️ <span>Physique</span></button>
+                <button class="nav-btn" id="btn-graph" onclick="showMode('graph')">📈 <span>Graphes</span></button>
+                <button class="nav-btn" id="btn-logic" onclick="showMode('logic')">🔌 <span>Logique</span></button>
+            </div>
+            <div class="nav-footer">INFETPP5 • CESI</div>
+        </nav>
+
+        <section class="work-area">
+            <header class="top-bar">
+                <h1 id="mode-title">Calculatrice Standard</h1>
+                <div class="status-pill">Système Opérationnel</div>
+            </header>
+
+            <div id="content-display">
+                <div id="view-calc" class="view active">
+                    <div class="glass-card calc-container">
+                        <div class="screen-wrapper">
+                            <div id="history">Prêt</div>
+                            <input type="text" id="main-screen" readonly placeholder="0">
+                        </div>
+                        <div id="keypad" class="keypad-grid"></div>
+                    </div>
+                </div>
+
+                <div id="view-physics" class="view">
+                    <div class="filter-area">
+                        <select id="category-select" onchange="loadPhysics()">
+                            <option value="all">Toutes les disciplines</option>
+                            <option value="Mécanique">⚙️ Mécanique</option>
+                            <option value="Électricité">⚡ Électricité</option>
+                            <option value="Thermodynamique">🔥 Thermodynamique</option>
+                            <option value="Optique">👁️ Optique</option>
+                        </select>
+                    </div>
+                    <div class="physics-grid" id="physics-list"></div>
+                </div>
+
+                <div id="view-graph" class="view">
+                    <div class="glass-card graph-box">
+                        <input type="text" id="graph-input" placeholder="Ex: x^2, sin(x), x+2" oninput="drawGraph()">
+                        <p class="hint">Séparez les fonctions par une virgule pour le multi-courbe.</p>
+                        <div id="graph-canvas"></div>
+                    </div>
+                </div>
+
+                <div id="view-logic" class="view">
+                    <div class="logic-container">
+                        <div class="glass-card logic-tool">
+                            <h3>Simulateur de Portes Logiques</h3>
+                            <div class="logic-inputs">
+                                <select id="gate-type" onchange="updateLogic()">
+                                    <option value="and">AND (ET)</option>
+                                    <option value="or">OR (OU)</option>
+                                    <option value="xor">XOR (OU Exclusif)</option>
+                                    <option value="nand">NAND (NON-ET)</option>
+                                    <option value="nor">NOR (NON-OU)</option>
+                                </select>
+                                <div class="bits">
+                                    <button id="bit-a" onclick="toggleBit('a')">A: 0</button>
+                                    <button id="bit-b" onclick="toggleBit('b')">B: 0</button>
+                                </div>
+                            </div>
+                            <div class="logic-result">
+                                <span>Sortie :</span>
+                                <div id="gate-output" class="led">0</div>
+                            </div>
+                            <div id="gate-schema" class="schema-area"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
