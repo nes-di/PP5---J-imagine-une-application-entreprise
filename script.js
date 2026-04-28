@@ -24,7 +24,7 @@ const physicsData = [
 
 const physConstants = { G: 6.674e-11, c: 299792458, R: 8.314, h: 6.626e-34, g: 9.81, s: 5.67e-8, k: 8.98e9 };
 
-// --- SCHÉMAS SVG (DATA URIs pour fiabilité 100%) ---
+// --- SCHÉMAS SVG (DATA URIs) ---
 const gateSchemas = {
     and: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='50'%3E%3Cpath d='M10 10v30h15c15 0 25-10 25-15s-10-15-25-15z' fill='none' stroke='black' stroke-width='2'/%3E%3Cline x1='0' y1='15' x2='10' y2='15' stroke='black' stroke-width='2'/%3E%3Cline x1='0' y1='35' x2='10' y2='35' stroke='black' stroke-width='2'/%3E%3Cline x1='50' y1='25' x2='60' y2='25' stroke='black' stroke-width='2'/%3E%3C/svg%3E",
     or: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='50'%3E%3Cpath d='M10 10c10 0 15 10 15 15s-5 15-15 15c10 0 40 0 40-15s-30-15-40-15z' fill='none' stroke='black' stroke-width='2'/%3E%3Cline x1='0' y1='15' x2='12' y2='15' stroke='black' stroke-width='2'/%3E%3Cline x1='0' y1='35' x2='12' y2='35' stroke='black' stroke-width='2'/%3E%3Cline x1='50' y1='25' x2='60' y2='25' stroke='black' stroke-width='2'/%3E%3C/svg%3E",
@@ -49,29 +49,29 @@ function showMode(mode) {
     if (mode === 'logic') updateLogic();
 }
 
-// --- CALC (CORRIGÉ : GRILLE ET PARENTHÈSES) ---
+// --- CALC ---
 function generateKeypad(type) {
     const keypad = document.getElementById('keypad');
     let keys = [];
 
     if (type === 'scientific') {
-        keypad.style.gridTemplateColumns = "repeat(5, 1fr)";
+        keypad.style.gridTemplateColumns = "repeat(6, 1fr)";
         keys = [
-            'sin(', 'cos(', 'tan(', 'PI', 'e',
-            '(', ')', 'sqrt(', '^', 'ln(',
-            '7', '8', '9', 'DEL', 'C',
-            '4', '5', '6', '*', '/',
-            '1', '2', '3', '+', '-',
-            '0', '.', 'exp(', '=' // 0 prendra 2 colonnes grâce à la classe .btn-large
+            'sin(', 'cos(', 'tan(', 'log(', 'ln(', 'exp(',
+            'asin(', 'acos(', 'atan(', 'sqrt(', '^', 'fact(',
+            'abs(', 'mod', 'PI', 'e', '(', ')',
+            '7', '8', '9', 'DEL', 'C', '/',
+            '4', '5', '6', '*', '-', '+',
+            '1', '2', '3', '0', '.', '='
         ];
     } else {
         keypad.style.gridTemplateColumns = "repeat(4, 1fr)";
         keys = [
-            'C', 'DEL', '(', ')', 
-            '7', '8', '9', '/', 
-            '4', '5', '6', '*', 
-            '1', '2', '3', '-', 
-            '0', '.', '=', '+'
+            'C', 'DEL', '/',
+            '7', '8', '9', '*',
+            '4', '5', '6', '-',
+            '1', '2', '3', '+',
+            '0', '.', '='
         ];
     }
     
@@ -79,15 +79,13 @@ function generateKeypad(type) {
     keys.forEach(k => {
         const btn = document.createElement('button');
         
-        // CORRECTION DE LA PARENTHÈSE
         btn.innerText = (k === '(' || k === ')') ? k : k.replace('(', '');
         
         let classes = [];
         if (isNaN(k) && k !== '.' && k !== '0') classes.push('btn-op');
         if (k === '=') classes.push('btn-eq');
         
-        // AGRANDISSEMENT DU BOUTON 0 EN MODE EXPERT
-        if (type === 'scientific' && k === '0') classes.push('btn-large');
+        if (type === 'classic' && (k === 'C' || k === '=')) classes.push('btn-large');
 
         btn.className = classes.join(' ');
         btn.onclick = () => handleInput(k);
@@ -109,11 +107,19 @@ function handleInput(k) {
     } else { screen.value += k; }
 }
 
-// --- PHYSICS ---
+// --- PHYSICS (AVEC LES PILLS) ---
+let currentPhysicsCategory = 'all';
+
+function filterPhysics(cat, btn) {
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    currentPhysicsCategory = cat;
+    loadPhysics();
+}
+
 function loadPhysics() {
     const list = document.getElementById('physics-list');
-    const cat = document.getElementById('category-select').value;
-    const filtered = cat === 'all' ? physicsData : physicsData.filter(p => p.category === cat);
+    const filtered = currentPhysicsCategory === 'all' ? physicsData : physicsData.filter(p => p.category === currentPhysicsCategory);
 
     list.innerHTML = filtered.map((p, idx) => `
         <div class="formula-card">
@@ -138,16 +144,62 @@ function solvePhys(displayIdx, name) {
     } catch { document.getElementById(`res-${displayIdx}`).innerText = "Erreur"; }
 }
 
-// --- GRAPHS ---
+// --- GRAPHS (AVEC MULTI-COURBES DYNAMIQUE) ---
+function addFunctionInput() {
+    const container = document.getElementById('graph-inputs-container');
+    const count = container.children.length;
+
+    if (count < 5) {
+        const div = document.createElement('div');
+        div.className = 'graph-input-group';
+        div.innerHTML = `
+            <input type="text" class="func-input" placeholder="Autre fonction..." oninput="drawGraph()">
+            <button class="btn-remove" onclick="this.parentElement.remove(); drawGraph(); checkMaxFunctions();">✕</button>
+        `;
+        container.appendChild(div);
+    }
+    checkMaxFunctions();
+}
+
+function checkMaxFunctions() {
+    const container = document.getElementById('graph-inputs-container');
+    const btn = document.getElementById('add-func-btn');
+    const hint = document.getElementById('max-hint');
+    
+    if (container.children.length >= 5) {
+        btn.style.display = 'none';
+        hint.style.display = 'block';
+    } else {
+        btn.style.display = 'block';
+        hint.style.display = 'none';
+    }
+}
+
 function drawGraph() {
-    const expr = document.getElementById('graph-input').value;
-    if (!expr) return;
-    const functions = expr.split(',').map(f => f.trim()).filter(f => f !== "");
+    const inputs = document.querySelectorAll('.func-input');
+    const functions = Array.from(inputs).map(i => i.value.trim()).filter(v => v !== "");
+    
+    if (functions.length === 0) return;
+
     const colors = ['#38bdf8', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6'];
     try {
-        const data = functions.map((f, i) => ({ fn: f, color: colors[i % colors.length], sampler: 'builtIn', graphType: 'polyline' }));
-        window.functionPlot({ target: '#graph-canvas', width: document.getElementById('graph-canvas').clientWidth, height: 450, grid: true, data: data });
-    } catch { }
+        const data = functions.map((f, i) => ({ 
+            fn: f, 
+            color: colors[i % colors.length], 
+            sampler: 'builtIn', 
+            graphType: 'polyline' 
+        }));
+        
+        window.functionPlot({ 
+            target: '#graph-canvas', 
+            width: document.getElementById('graph-canvas').clientWidth, 
+            height: 450, 
+            grid: true, 
+            data: data 
+        });
+    } catch (e) {
+        console.log("Erreur de syntaxe dans la fonction");
+    }
 }
 
 // --- LOGIC ---

@@ -32,6 +32,7 @@
             </header>
 
             <div id="content-display">
+                
                 <div id="view-calc" class="view active">
                     <div class="glass-card calc-container">
                         <div class="screen-wrapper">
@@ -43,22 +44,27 @@
                 </div>
 
                 <div id="view-physics" class="view">
-                    <div class="filter-area">
-                        <select id="category-select" onchange="loadPhysics()">
-                            <option value="all">Toutes les disciplines</option>
-                            <option value="Mécanique">⚙️ Mécanique</option>
-                            <option value="Électricité">⚡ Électricité</option>
-                            <option value="Thermodynamique">🔥 Thermodynamique</option>
-                            <option value="Optique">👁️ Optique</option>
-                        </select>
+                    <div class="filter-area" id="physics-filters">
+                        <button class="filter-pill active" onclick="filterPhysics('all', this)">🌍 Toutes</button>
+                        <button class="filter-pill" onclick="filterPhysics('Mécanique', this)">⚙️ Mécanique</button>
+                        <button class="filter-pill" onclick="filterPhysics('Électricité', this)">⚡ Électricité</button>
+                        <button class="filter-pill" onclick="filterPhysics('Thermodynamique', this)">🔥 Thermo</button>
+                        <button class="filter-pill" onclick="filterPhysics('Optique', this)">👁️ Optique</button>
                     </div>
                     <div class="physics-grid" id="physics-list"></div>
                 </div>
 
                 <div id="view-graph" class="view">
                     <div class="glass-card graph-box">
-                        <input type="text" id="graph-input" placeholder="Ex: x^2, sin(x), x+2" oninput="drawGraph()">
-                        <p class="hint">Séparez les fonctions par une virgule pour le multi-courbe.</p>
+                        <div id="graph-inputs-container">
+                            <div class="graph-input-group">
+                                <input type="text" class="func-input" placeholder="Ex: x^2" oninput="drawGraph()">
+                            </div>
+                        </div>
+                        <div class="graph-controls">
+                            <button id="add-func-btn" class="btn-secondary" onclick="addFunctionInput()">➕ Ajouter une fonction</button>
+                            <p id="max-hint" class="hint" style="display:none; color: #ef4444;">Maximum de fonctions atteint</p>
+                        </div>
                         <div id="graph-canvas"></div>
                     </div>
                 </div>
@@ -88,6 +94,7 @@
                         </div>
                     </div>
                 </div>
+
             </div>
         </section>
     </div>

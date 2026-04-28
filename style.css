@@ -50,12 +50,29 @@ body {
 .btn-op { color: var(--accent) !important; }
 .btn-eq { background: var(--accent) !important; color: #0f172a !important; }
 
-/* NOUVELLE CLASSE POUR AGRANDIR LES BOUTONS */
+/* BOUTON AGRANDI POUR LA CALCULETTE */
 .btn-large { grid-column: span 2; }
+
+/* --- STYLE DES FILTRES PHYSICS (PILLS) --- */
+.filter-area { display: flex; gap: 10px; justify-content: center; margin-bottom: 30px; flex-wrap: wrap; }
+.filter-pill { background: var(--glass-bg); border: 1px solid var(--glass-border); color: #94a3b8; padding: 10px 20px; border-radius: 25px; cursor: pointer; transition: 0.3s; font-weight: 500; }
+.filter-pill:hover { background: rgba(255,255,255,0.1); color: white; }
+.filter-pill.active { background: var(--accent); color: #0f172a; border-color: var(--accent); box-shadow: 0 0 15px rgba(56, 189, 248, 0.4); }
 
 .physics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
 .formula-card { background: var(--glass-bg); border-radius: 25px; padding: 25px; border: 1px solid var(--glass-border); }
 .formula-card input { width: 100%; padding: 10px; margin: 8px 0; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); color: white; border-radius: 10px; }
+
+/* --- STYLE DES ENTRÉES DE GRAPHES --- */
+#graph-inputs-container { display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; }
+.graph-input-group { display: flex; gap: 10px; }
+.graph-input-group input { flex: 1; padding: 15px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); color: white; border-radius: 12px; margin-bottom: 0 !important; }
+.btn-remove { background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #ef4444; padding: 0 15px; border-radius: 12px; cursor: pointer; font-weight: bold; }
+.btn-secondary { background: rgba(56, 189, 248, 0.1); border: 1px solid var(--accent); color: var(--accent); padding: 10px 20px; border-radius: 12px; cursor: pointer; width: 100%; margin-bottom: 10px; font-weight: bold; transition: 0.3s;}
+.btn-secondary:hover { background: rgba(56, 189, 248, 0.2); }
+
+#graph-canvas { height: 450px; background: white; border-radius: 20px; margin-top: 20px; width: 100%; }
+.hint { font-size: 12px; margin-bottom: 15px; text-align: center;}
 
 .logic-tool { max-width: 600px; margin: 0 auto; text-align: center; }
 .bits { display: flex; gap: 15px; justify-content: center; margin: 25px 0; }
@@ -65,10 +82,6 @@ body {
 .led.active { background: #10b981; box-shadow: 0 0 15px #10b981; color: white; }
 .schema-area { margin-top: 25px; min-height: 120px; display: flex; justify-content: center; align-items: center; background: rgba(255,255,255,0.05); border-radius: 15px; }
 .schema-area img { width: 140px; filter: invert(1) brightness(2); }
-
-#graph-canvas { height: 450px; background: white; border-radius: 20px; margin-top: 20px; width: 100%; }
-.graph-box input { width: 100%; padding: 15px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); color: white; border-radius: 12px; margin-bottom: 10px; }
-.hint { font-size: 12px; color: var(--accent); margin-bottom: 15px; text-align: center;}
 
 .view { display: none; }
 .view.active { display: block; animation: fadeIn 0.4s ease; }
