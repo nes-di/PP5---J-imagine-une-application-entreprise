@@ -25,9 +25,18 @@ body {
 }
 
 .dashboard { display: flex; height: 100vh; }
-.side-nav { width: 260px; background: var(--side-bg); padding: 40px 20px; border-right: 1px solid var(--glass-border); }
+.side-nav { 
+    width: 260px; 
+    background: var(--side-bg); 
+    padding: 40px 20px; 
+    border-right: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+}
 .logo { font-size: 28px; font-weight: 800; letter-spacing: 2px; margin-bottom: 60px; text-align: center; color: white; }
 .logo span { color: var(--accent); }
+
+.nav-links { flex-grow: 1; }
 
 .nav-btn { width: 100%; background: transparent; border: none; color: #94a3b8; padding: 18px; 
            text-align: left; cursor: pointer; border-radius: 15px; margin-bottom: 10px; display: flex; align-items: center; }
@@ -50,10 +59,8 @@ body {
 .btn-op { color: var(--accent) !important; }
 .btn-eq { background: var(--accent) !important; color: #0f172a !important; }
 
-/* BOUTON AGRANDI POUR LA CALCULETTE */
 .btn-large { grid-column: span 2; }
 
-/* --- STYLE DES FILTRES PHYSICS (PILLS) --- */
 .filter-area { display: flex; gap: 10px; justify-content: center; margin-bottom: 30px; flex-wrap: wrap; }
 .filter-pill { background: var(--glass-bg); border: 1px solid var(--glass-border); color: #94a3b8; padding: 10px 20px; border-radius: 25px; cursor: pointer; transition: 0.3s; font-weight: 500; }
 .filter-pill:hover { background: rgba(255,255,255,0.1); color: white; }
@@ -63,7 +70,6 @@ body {
 .formula-card { background: var(--glass-bg); border-radius: 25px; padding: 25px; border: 1px solid var(--glass-border); }
 .formula-card input { width: 100%; padding: 10px; margin: 8px 0; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); color: white; border-radius: 10px; }
 
-/* --- STYLE DES ENTRÉES DE GRAPHES --- */
 #graph-inputs-container { display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; }
 .graph-input-group { display: flex; gap: 10px; }
 .graph-input-group input { flex: 1; padding: 15px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); color: white; border-radius: 12px; margin-bottom: 0 !important; }
